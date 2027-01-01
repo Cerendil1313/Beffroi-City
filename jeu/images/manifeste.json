@@ -1,0 +1,175 @@
+{
+ "pxParM": 16,
+ "bati": {
+  "maison": {
+   "vues": 12,
+   "cols": 6,
+   "w": 224,
+   "h": 268,
+   "ancreX": 112,
+   "ancreY": 184,
+   "zMax": 13.0,
+   "etage": 6.97,
+   "fumee": [
+    1.7,
+    1.27,
+    12.53
+   ]
+  },
+  "moulin": {
+   "vues": 12,
+   "cols": 6,
+   "w": 216,
+   "h": 284,
+   "ancreX": 108,
+   "ancreY": 200,
+   "zMax": 13.0,
+   "etage": 4.6
+  },
+  "four": {
+   "vues": 12,
+   "cols": 6,
+   "w": 232,
+   "h": 232,
+   "ancreX": 116,
+   "ancreY": 152,
+   "zMax": 9.0,
+   "etage": 5.15,
+   "fumee": [
+    2.35,
+    1.72,
+    8.7
+   ]
+  },
+  "ble": {
+   "vues": 12,
+   "cols": 6,
+   "w": 224,
+   "h": 200,
+   "ancreX": 112,
+   "ancreY": 112,
+   "zMax": 4.0,
+   "etage": 2.34
+  },
+  "pastel": {
+   "vues": 12,
+   "cols": 6,
+   "w": 224,
+   "h": 204,
+   "ancreX": 112,
+   "ancreY": 116,
+   "zMax": 4.0,
+   "etage": 2.24
+  },
+  "teinture": {
+   "vues": 12,
+   "cols": 6,
+   "w": 232,
+   "h": 256,
+   "ancreX": 116,
+   "ancreY": 176,
+   "zMax": 11.0,
+   "etage": 3.79
+  },
+  "pierre": {
+   "vues": 12,
+   "cols": 6,
+   "w": 216,
+   "h": 240,
+   "ancreX": 108,
+   "ancreY": 160,
+   "zMax": 10.0,
+   "etage": 2.91,
+   "fumee": [
+    2.96,
+    2.7,
+    5.35
+   ]
+  },
+  "halle": {
+   "vues": 12,
+   "cols": 6,
+   "w": 224,
+   "h": 212,
+   "ancreX": 112,
+   "ancreY": 128,
+   "zMax": 10.0,
+   "etage": 6.84
+  },
+  "haie": {
+   "vues": 12,
+   "cols": 6,
+   "w": 192,
+   "h": 168,
+   "ancreX": 96,
+   "ancreY": 96,
+   "zMax": 3.0
+  }
+ },
+ "beffroi": {
+  "A3": {
+   "w": 268,
+   "h": 388,
+   "ancreX": 144,
+   "ancreY": 288,
+   "zMax": 23.5
+  },
+  "A1": {
+   "w": 272,
+   "h": 264,
+   "ancreX": 136,
+   "ancreY": 164,
+   "zMax": 9.5
+  },
+  "A2": {
+   "w": 264,
+   "h": 312,
+   "ancreX": 132,
+   "ancreY": 208,
+   "zMax": 15.5
+  },
+  "A4": {
+   "w": 256,
+   "h": 492,
+   "ancreX": 124,
+   "ancreY": 392,
+   "zMax": 33.5
+  },
+  "A5": {
+   "w": 256,
+   "h": 624,
+   "ancreX": 124,
+   "ancreY": 520,
+   "zMax": 45.5
+  },
+  "A6": {
+   "w": 264,
+   "h": 788,
+   "ancreX": 128,
+   "ancreY": 680,
+   "zMax": 60.5
+  }
+ },
+ "sol": {
+  "w": 1600,
+  "h": 1200,
+  "ancreX": 800,
+  "ancreY": 600,
+  "zMax": 6.0
+ },
+ "vignettes": {
+  "w": 144,
+  "h": 120,
+  "ordre": [
+   "ble",
+   "moulin",
+   "four",
+   "maison",
+   "pastel",
+   "teinture",
+   "pierre",
+   "halle",
+   "haie"
+  ]
+ }
+}

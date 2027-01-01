@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Beffroi, un tour d’ombre</title>
+<meta name="description" content="Beffroi, un jeu de gestion de village où l’ombre du beffroi tourne comme une aiguille. Où tu bâtis décide de l’heure. Maquette jouable, sur ordinateur ou téléphone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="jeu/polices/almendra-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="jeu/images/beffroi_A3_encre.webp" as="image">
+<link rel="stylesheet" href="jeu/polices/polices.css">
+<link rel="stylesheet" href="jeu/maquette.css">
+<style>
+html,body{margin:0;height:100%;background:#fcfbf7;overscroll-behavior:none}
+#beffroi{height:100vh;height:100dvh}
+
+/* Le chargement : l'ombre fait le tour du cadran, de minuit (en bas) à minuit, au rythme des images qui arrivent. */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+#attente{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;padding:20px;background:#fcfbf7;color:#1a1c3a;text-align:center;transition:opacity .7s}
+#attente.parti{opacity:0;pointer-events:none}
+.cadran{position:relative;width:min(74vw,46vh,340px);aspect-ratio:4/3;margin-top:min(20vw,13vh,96px);transition:--p .6s ease-out}
+.cadran i{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from calc(180deg + var(--p)*360deg),#fcfbf7 70deg,#fdf0d2 130deg,#f8c274 205deg,#e58f55 250deg,#7a4f8e 296deg,#1d2450 332deg,#10142f);
+  -webkit-mask:conic-gradient(from 180deg,#000 calc(var(--p)*360deg),#0000 0),radial-gradient(closest-side,#000 74%,#0000);-webkit-mask-composite:source-in;
+  mask:conic-gradient(from 180deg,#000 calc(var(--p)*360deg),#0000 0),radial-gradient(closest-side,#000 74%,#0000);mask-composite:intersect}
+.cadran svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#1a1c3a;overflow:visible}
+.cadran img{position:absolute;left:50%;bottom:36%;width:36%;transform:translateX(-54%)}
+#attente h1{margin:min(5vw,26px) 0 0;font:700 clamp(46px,13vw,76px)/.95 'Almendra',Georgia,serif}
+#attente p{margin:8px 0 0;font:400 19px/1.35 'Alegreya',Georgia,serif;max-width:24em}
+#attente button{margin-top:16px;min-height:48px;padding:0 22px;font:600 19px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#ffc16a;background:#10142f;border:0;border-radius:11px 4px 10px 5px/5px 10px 4px 11px;cursor:pointer}
+#attente button:focus-visible{outline:3px solid #f7ae48;outline-offset:2px}
+@media (max-height:500px){#attente{grid-template:"c t" auto "c p" auto "c b" auto/auto auto;column-gap:34px;justify-items:start;text-align:left}.cadran{grid-area:c;margin-top:16vh}#attente h1{grid-area:t;align-self:end;margin:0}#attente p{grid-area:p;max-width:17em}#attente button{grid-area:b}}
+@media (prefers-reduced-motion:reduce){#attente,.cadran{transition:none}}
+
+/* Le bouton plein écran : à droite du son pendant le jeu (ordinateur), en haut à droite de l'accueil partout. */
+.bf .bf-voile.accueil>.fs-btn{position:absolute;top:14px;right:14px;width:44px;min-height:44px;padding:0;font-size:20px}
+@container bf (max-width:899px){.bf .bf-outils .fs-btn{display:none}}
+</style>
+</head>
+<body>
+<section id="beffroi" data-version="maquette"></section>
+<div id="attente" role="status">
+  <div class="cadran" aria-hidden="true">
+    <i></i>
+    <svg viewBox="0 0 400 300"><ellipse cx="200" cy="150" rx="186" ry="139.500" pathLength="240" stroke-width="9" stroke-dasharray="1 9" stroke-dashoffset=".5"/><ellipse cx="200" cy="150" rx="136" ry="102" stroke-width="1.400" stroke-dasharray="2 7" opacity=".55"/><ellipse cx="200" cy="150" rx="88" ry="66" stroke-width="1.400" stroke-dasharray="2 7" opacity=".55"/></svg>
+    <img src="jeu/images/beffroi_A3_encre.webp" alt="">
+  </div>
+  <h1>Beffroi</h1>
+  <p>L’ombre arrive.</p>
+</div>
+<script type="module">
+const attente = document.getElementById('attente'), cadran = attente.querySelector('.cadran');
+try {
+  const { monter } = await import('./jeu/maquette.js');
+  window.beffroi = await monter(document.getElementById('beffroi'), { pleinEcran: true, avance: p => cadran.style.setProperty('--p', p) });
+  cadran.style.setProperty('--p', 1); attente.classList.add('parti'); setTimeout(() => attente.remove(), 900);
+} catch (e) {
+  console.error(e);
+  attente.querySelector('p').textContent = 'Le jeu n’est pas arrivé en entier. Vérifie ta connexion et réessaie.';
+  const b = document.createElement('button'); b.textContent = 'Réessayer'; b.onclick = () => location.reload(); attente.append(b);
+}
+</script>
+
+<!-- Boutons communs : plein écran (F11 sur PC) -->
+<style>
+html.no-fs .fs-btn{display:none!important}
+html:not(.is-fs) .fs-btn .fs-x,html.is-fs .fs-btn .fs-o{display:none}
+</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  var req = root.requestFullscreen || root.webkitRequestFullscreen;
+  // Plein écran indisponible (iPhone) ou jeu lancé depuis l'écran d'accueil : bouton caché
+  if (!req || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) root.classList.add('no-fs');
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function toggle() {
+    if (!req) return;
+    if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { var p = req.call(root); if (p && p.catch) p.catch(function () {}); }
+  }
+  function sync() {
+    var on = isFs();
+    root.classList.toggle('is-fs', on);
+    document.querySelectorAll('.fs-btn').forEach(function (b) {
+      b.setAttribute('aria-label', on ? 'Quitter le plein écran' : 'Plein écran');
+      b.title = on ? 'Quitter le plein écran (F11)' : 'Plein écran (F11)';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.fs-btn');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation(); toggle(); b.blur();
+  }, true);
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  // Sur PC : F11 passe le jeu en plein écran (et en sort)
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'F11' && req && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault(); e.stopPropagation(); toggle();
+    }
+  }, true);
+  sync();
+})();
+</script>
+</body>
+</html>

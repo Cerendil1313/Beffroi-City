@@ -1,0 +1,15 @@
+{
+ "w": 32,
+ "h": 36,
+ "cols": 4,
+ "ancreX": 15,
+ "ancreY": 33,
+ "lignes": [
+  "porteur",
+  "bleme",
+  "habitant",
+  "brune"
+ ],
+ "poses": 4,
+ "note": "profil vers la droite : retourner pour aller à gauche ; pas de couche feu, la lampe du porteur est dans la nuit"
+}
